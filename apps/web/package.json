@@ -39,7 +39,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "fake-indexeddb": "^6.0.0",
     "globals": "^17.6.0",
-    "happy-dom": "^20.9.0",
+    "happy-dom": "^21.0.0",
     "knip": "^6.14.1",
     "sharp": "^0.34.5",
     "typescript": "~6.0.3",
