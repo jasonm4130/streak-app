@@ -38,6 +38,7 @@ playwright/.cache/
 .env
 .env.local
 .env.*.local
+.env.turbo.op
 
 # Logs
 *.log
