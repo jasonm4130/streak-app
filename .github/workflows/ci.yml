@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  TURBO_API: ${{ vars.TURBO_REMOTE_CACHE_API }}
+  TURBO_TEAM: team_streak_app
+  TURBO_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.TURBO_REMOTE_CACHE_TOKEN || '' }}
+  TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}
+  TURBO_CACHE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.TURBO_REMOTE_CACHE_API != '' && secrets.TURBO_REMOTE_CACHE_TOKEN != '' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY != '' && 'local:rw,remote:rw' || 'local:rw' }}
+
 # e2e omitted from CI — runs locally via `pnpm e2e` before merge.
 # Playwright in CI would add ~3min and chromium download cost without
 # enough marginal safety for a solo personal project.
